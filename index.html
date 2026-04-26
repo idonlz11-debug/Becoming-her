@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Becoming Her</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --deep: #111111;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --muted: #666666;
+    --text: #e8e0d8;
+    --soft: #b8a99a;
+    --gold: #c9a96e;
+    --pink: #d4847a;
+    --cream: #f5ede4;
+    --glow: rgba(201, 169, 110, 0.15);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+font-family: ‘Jost’, sans-serif;
+background: var(–black);
+color: var(–text);
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+.screen { display: none; min-height: 100vh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ── SETUP SCREEN ── */
+#screen-setup {
+background: radial-gradient(ellipse at 30% 20%, #1a1208 0%, var(–black) 60%);
+align-items: center;
+justify-content: center;
+padding: 40px 28px;
+text-align: center;
+}
+
+.setup-orb {
+width: 90px; height: 90px;
+border-radius: 50%;
+background: radial-gradient(circle at 35% 30%, #e8c87a, #c9a96e 50%, #8b6914);
+box-shadow: 0 0 60px rgba(201,169,110,0.3), 0 0 120px rgba(201,169,110,0.1);
+margin: 0 auto 32px;
+animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+0%,100% { transform: scale(1); box-shadow: 0 0 60px rgba(201,169,110,0.3); }
+50% { transform: scale(1.06); box-shadow: 0 0 80px rgba(201,169,110,0.5); }
+}
+
+.setup-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 42px;
+font-weight: 300;
+color: var(–cream);
+line-height: 1.1;
+margin-bottom: 8px;
+}
+.setup-title em { font-style: italic; color: var(–gold); }
+
+.setup-sub {
+font-size: 13px;
+color: var(–muted);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+margin-bottom: 48px;
+}
+
+.setup-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 20px;
+padding: 28px 24px;
+width: 100%;
+max-width: 400px;
+text-align: left;
+margin-bottom: 16px;
+}
+
+.setup-card-label {
+font-size: 11px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 12px;
+}
+
+.setup-card p {
+font-size: 13px;
+color: var(–muted);
+line-height: 1.6;
+margin-bottom: 16px;
+}
+
+.key-input {
+width: 100%;
+background: var(–deep);
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 14px 16px;
+font-family: ‘Jost’, sans-serif;
+font-size: 13px;
+color: var(–text);
+outline: none;
+transition: border-color 0.2s;
+letter-spacing: 0.02em;
+}
+.key-input:focus { border-color: var(–gold); }
+.key-input::placeholder { color: var(–muted); }
+
+.btn-gold {
+width: 100%;
+max-width: 400px;
+background: var(–gold);
+color: var(–black);
+border: none;
+border-radius: 14px;
+padding: 17px;
+font-family: ‘Jost’, sans-serif;
+font-size: 14px;
+font-weight: 600;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+margin-top: 8px;
+}
+.btn-gold:hover { background: #d4b87a; transform: translateY(-1px); }
+.btn-gold:active { transform: translateY(0); }
+.btn-gold:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* ── ONBOARDING ── */
+#screen-onboard {
+background: var(–black);
+padding: 0;
+}
+
+.onboard-progress {
+position: fixed;
+top: 0; left: 0; right: 0;
+height: 2px;
+background: var(–border);
+z-index: 100;
+}
+.onboard-progress-bar {
+height: 100%;
+background: linear-gradient(90deg, var(–gold), var(–pink));
+transition: width 0.4s ease;
+}
+
+.onboard-inner {
+padding: 60px 28px 120px;
+max-width: 480px;
+margin: 0 auto;
+animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.section-tag {
+font-size: 10px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 8px;
+}
+
+.question-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 28px;
+font-weight: 400;
+color: var(–cream);
+line-height: 1.3;
+margin-bottom: 8px;
+}
+
+.question-sub {
+font-size: 13px;
+color: var(–muted);
+line-height: 1.6;
+margin-bottom: 28px;
+}
+
+.field-group { margin-bottom: 20px; }
+.field-label {
+font-size: 11px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(–soft);
+margin-bottom: 8px;
+display: block;
+}
+
+.field-input, .field-textarea, .field-select {
+width: 100%;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 14px 16px;
+font-family: ‘Jost’, sans-serif;
+font-size: 15px;
+color: var(–text);
+outline: none;
+transition: border-color 0.2s;
+resize: none;
+appearance: none;
+}
+.field-input:focus, .field-textarea:focus, .field-select:focus { border-color: var(–gold); }
+.field-input::placeholder, .field-textarea::placeholder { color: var(–muted); font-size: 14px; }
+.field-textarea { min-height: 100px; line-height: 1.6; }
+
+.multi-select { display: flex; flex-wrap: wrap; gap: 10px; }
+.multi-option {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 100px;
+padding: 10px 18px;
+font-size: 13px;
+color: var(–soft);
+cursor: pointer;
+transition: all 0.2s;
+user-select: none;
+}
+.multi-option.selected {
+background: rgba(201,169,110,0.15);
+border-color: var(–gold);
+color: var(–gold);
+}
+
+.yes-no { display: flex; gap: 12px; }
+.yes-no-btn {
+flex: 1;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 14px;
+font-family: ‘Jost’, sans-serif;
+font-size: 14px;
+color: var(–soft);
+cursor: pointer;
+transition: all 0.2s;
+text-align: center;
+}
+.yes-no-btn.selected {
+background: rgba(201,169,110,0.15);
+border-color: var(–gold);
+color: var(–gold);
+}
+
+.onboard-nav {
+position: fixed;
+bottom: 0; left: 0; right: 0;
+padding: 20px 28px 36px;
+background: linear-gradient(0deg, var(–black) 60%, transparent);
+display: flex;
+gap: 12px;
+max-width: 480px;
+margin: 0 auto;
+}
+
+.btn-back {
+background: transparent;
+border: 1px solid var(–border);
+border-radius: 14px;
+padding: 17px 24px;
+font-family: ‘Jost’, sans-serif;
+font-size: 14px;
+color: var(–muted);
+cursor: pointer;
+transition: all 0.2s;
+}
+.btn-back:hover { border-color: var(–soft); color: var(–soft); }
+
+.btn-next {
+flex: 1;
+background: var(–gold);
+color: var(–black);
+border: none;
+border-radius: 14px;
+padding: 17px;
+font-family: ‘Jost’, sans-serif;
+font-size: 14px;
+font-weight: 600;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+}
+.btn-next:hover { background: #d4b87a; }
+.btn-next:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── HOME ── */
+#screen-home {
+background: var(–black);
+}
+
+.home-header {
+padding: 56px 28px 0;
+background: radial-gradient(ellipse at 50% 0%, #1a1208 0%, var(–black) 70%);
+}
+
+.home-greeting {
+font-size: 11px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 6px;
+}
+
+.home-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 36px;
+font-weight: 300;
+color: var(–cream);
+margin-bottom: 4px;
+}
+.home-name em { font-style: italic; color: var(–gold); }
+
+.home-date {
+font-size: 12px;
+color: var(–muted);
+letter-spacing: 0.08em;
+margin-bottom: 32px;
+}
+
+/* Today Card */
+.today-card {
+margin: 0 20px 24px;
+background: linear-gradient(135deg, #1e1508 0%, #2a1e0a 100%);
+border: 1px solid rgba(201,169,110,0.2);
+border-radius: 24px;
+padding: 28px;
+cursor: pointer;
+transition: transform 0.2s;
+position: relative;
+overflow: hidden;
+}
+.today-card::before {
+content: ‘’;
+position: absolute;
+top: -50%; right: -20%;
+width: 200px; height: 200px;
+background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+pointer-events: none;
+}
+.today-card:active { transform: scale(0.98); }
+
+.today-tag {
+font-size: 10px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 12px;
+}
+
+.today-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-style: italic;
+color: var(–cream);
+margin-bottom: 16px;
+line-height: 1.3;
+}
+
+.length-toggle {
+display: flex;
+gap: 8px;
+margin-bottom: 20px;
+}
+.length-btn {
+background: rgba(255,255,255,0.06);
+border: 1px solid var(–border);
+border-radius: 100px;
+padding: 8px 16px;
+font-family: ‘Jost’, sans-serif;
+font-size: 12px;
+color: var(–muted);
+cursor: pointer;
+transition: all 0.2s;
+}
+.length-btn.active {
+background: rgba(201,169,110,0.15);
+border-color: var(–gold);
+color: var(–gold);
+}
+
+.play-btn {
+display: flex;
+align-items: center;
+gap: 12px;
+background: var(–gold);
+border: none;
+border-radius: 14px;
+padding: 15px 24px;
+font-family: ‘Jost’, sans-serif;
+font-size: 14px;
+font-weight: 600;
+color: var(–black);
+cursor: pointer;
+transition: all 0.2s;
+width: 100%;
+justify-content: center;
+letter-spacing: 0.05em;
+}
+.play-btn:hover { background: #d4b87a; }
+.play-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.play-icon {
+width: 20px; height: 20px;
+background: var(–black);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 9px;
+flex-shrink: 0;
+}
+
+/* Section header */
+.section-header {
+padding: 8px 28px 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+.section-title {
+font-size: 11px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–muted);
+}
+
+/* Favorites */
+.favorites-list { padding: 0 20px 100px; }
+.fav-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 20px;
+margin-bottom: 12px;
+cursor: pointer;
+transition: all 0.2s;
+}
+.fav-card:active { transform: scale(0.98); }
+.fav-date {
+font-size: 11px;
+color: var(–muted);
+letter-spacing: 0.08em;
+margin-bottom: 6px;
+}
+.fav-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 18px;
+font-style: italic;
+color: var(–cream);
+line-height: 1.3;
+}
+.fav-length {
+font-size: 11px;
+color: var(–gold);
+margin-top: 8px;
+}
+
+.empty-favs {
+text-align: center;
+padding: 40px 20px;
+color: var(–muted);
+font-size: 14px;
+line-height: 1.7;
+}
+.empty-favs .icon { font-size: 32px; margin-bottom: 12px; }
+
+/* Bottom nav */
+.bottom-nav {
+position: fixed;
+bottom: 0; left: 0; right: 0;
+background: rgba(10,10,10,0.95);
+border-top: 1px solid var(–border);
+display: flex;
+padding: 12px 0 28px;
+backdrop-filter: blur(20px);
+}
+.nav-btn {
+flex: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+background: none;
+border: none;
+cursor: pointer;
+padding: 8px;
+transition: all 0.2s;
+}
+.nav-icon { font-size: 20px; }
+.nav-label {
+font-size: 10px;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: var(–muted);
+transition: color 0.2s;
+}
+.nav-btn.active .nav-label { color: var(–gold); }
+
+/* ── PLAYER SCREEN ── */
+#screen-player {
+background: radial-gradient(ellipse at 50% 30%, #1a1208 0%, var(–black) 65%);
+align-items: center;
+justify-content: flex-start;
+padding: 60px 28px 40px;
+}
+
+.player-back {
+align-self: flex-start;
+background: none;
+border: none;
+color: var(–muted);
+font-family: ‘Jost’, sans-serif;
+font-size: 13px;
+cursor: pointer;
+margin-bottom: 40px;
+display: flex;
+align-items: center;
+gap: 8px;
+letter-spacing: 0.05em;
+}
+
+.player-orb-wrap {
+width: 100%;
+display: flex;
+justify-content: center;
+margin-bottom: 40px;
+}
+
+.player-orb {
+width: 160px; height: 160px;
+border-radius: 50%;
+background: radial-gradient(circle at 35% 30%, #e8c87a, #c9a96e 45%, #7a5a10 80%);
+box-shadow: 0 0 80px rgba(201,169,110,0.25), 0 0 160px rgba(201,169,110,0.1);
+position: relative;
+}
+.player-orb.playing { animation: orbPulse 3s ease-in-out infinite; }
+@keyframes orbPulse {
+0%,100% { transform: scale(1); box-shadow: 0 0 80px rgba(201,169,110,0.25); }
+50% { transform: scale(1.04); box-shadow: 0 0 120px rgba(201,169,110,0.4); }
+}
+
+.player-tag {
+font-size: 11px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–gold);
+text-align: center;
+margin-bottom: 12px;
+}
+
+.player-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 26px;
+font-style: italic;
+color: var(–cream);
+text-align: center;
+line-height: 1.3;
+margin-bottom: 8px;
+padding: 0 20px;
+}
+
+.player-length {
+font-size: 12px;
+color: var(–muted);
+text-align: center;
+margin-bottom: 40px;
+}
+
+/* Progress bar */
+.progress-wrap {
+width: 100%;
+margin-bottom: 32px;
+}
+.progress-bar {
+width: 100%;
+height: 3px;
+background: var(–border);
+border-radius: 2px;
+overflow: hidden;
+margin-bottom: 8px;
+}
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–gold), var(–pink));
+border-radius: 2px;
+transition: width 0.5s linear;
+width: 0%;
+}
+.progress-times {
+display: flex;
+justify-content: space-between;
+font-size: 11px;
+color: var(–muted);
+}
+
+/* Player controls */
+.player-controls {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 32px;
+margin-bottom: 40px;
+}
+
+.ctrl-btn {
+background: none;
+border: none;
+color: var(–soft);
+cursor: pointer;
+font-size: 24px;
+padding: 8px;
+transition: color 0.2s;
+}
+.ctrl-btn:hover { color: var(–cream); }
+
+.ctrl-play {
+width: 68px; height: 68px;
+background: var(–gold);
+border: none;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+font-size: 24px;
+transition: all 0.2s;
+color: var(–black);
+box-shadow: 0 8px 32px rgba(201,169,110,0.3);
+}
+.ctrl-play:hover { background: #d4b87a; transform: scale(1.05); }
+
+.player-actions {
+display: flex;
+gap: 16px;
+width: 100%;
+}
+
+.btn-save {
+flex: 1;
+background: transparent;
+border: 1px solid var(–border);
+border-radius: 14px;
+padding: 15px;
+font-family: ‘Jost’, sans-serif;
+font-size: 13px;
+color: var(–soft);
+cursor: pointer;
+transition: all 0.2s;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+}
+.btn-save:hover { border-color: var(–gold); color: var(–gold); }
+.btn-save.saved { border-color: var(–gold); color: var(–gold); background: rgba(201,169,110,0.08); }
+
+.btn-new {
+flex: 1;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 14px;
+padding: 15px;
+font-family: ‘Jost’, sans-serif;
+font-size: 13px;
+color: var(–soft);
+cursor: pointer;
+transition: all 0.2s;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+}
+.btn-new:hover { border-color: var(–soft); color: var(–cream); }
+
+/* Loading state */
+.loading-wrap {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 16px;
+padding: 20px;
+}
+.loading-dots {
+display: flex;
+gap: 6px;
+}
+.loading-dot {
+width: 6px; height: 6px;
+border-radius: 50%;
+background: var(–gold);
+animation: dotBounce 1.2s ease-in-out infinite;
+}
+.loading-dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotBounce {
+0%,80%,100% { transform: scale(0.6); opacity: 0.4; }
+40% { transform: scale(1); opacity: 1; }
+}
+.loading-text {
+font-size: 13px;
+color: var(–muted);
+font-style: italic;
+text-align: center;
+line-height: 1.6;
+}
+
+/* Story text display */
+.story-scroll {
+width: 100%;
+max-height: 200px;
+overflow-y: auto;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 20px;
+margin-bottom: 20px;
+display: none;
+}
+.story-scroll.visible { display: block; }
+.story-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 16px;
+line-height: 1.8;
+color: var(–soft);
+font-style: italic;
+}
+
+/* Read toggle */
+.read-toggle {
+background: none;
+border: 1px solid var(–border);
+border-radius: 100px;
+padding: 8px 20px;
+font-family: ‘Jost’, sans-serif;
+font-size: 12px;
+color: var(–muted);
+cursor: pointer;
+margin-bottom: 20px;
+transition: all 0.2s;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.read-toggle:hover { border-color: var(–soft); color: var(–soft); }
+
+/* Settings screen */
+#screen-settings {
+background: var(–black);
+padding: 60px 28px 100px;
+}
+
+.settings-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 32px;
+font-weight: 300;
+color: var(–cream);
+margin-bottom: 32px;
+}
+
+.settings-section {
+margin-bottom: 32px;
+}
+
+.settings-section-title {
+font-size: 11px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 16px;
+}
+
+.settings-row {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 18px 20px;
+margin-bottom: 10px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+cursor: pointer;
+transition: border-color 0.2s;
+}
+.settings-row:hover { border-color: var(–soft); }
+.settings-row-label { font-size: 14px; color: var(–text); }
+.settings-row-value { font-size: 13px; color: var(–muted); }
+
+.voice-options { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.voice-option {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 14px;
+padding: 16px 20px;
+cursor: pointer;
+transition: all 0.2s;
+}
+.voice-option.selected {
+border-color: var(–gold);
+background: rgba(201,169,110,0.08);
+}
+.voice-option-name { font-size: 14px; color: var(–text); margin-bottom: 2px; }
+.voice-option-desc { font-size: 12px; color: var(–muted); }
+
+/* Notification / toast */
+.toast {
+position: fixed;
+bottom: 100px;
+left: 50%;
+transform: translateX(-50%) translateY(20px);
+background: var(–card);
+border: 1px solid var(–gold);
+border-radius: 100px;
+padding: 12px 24px;
+font-size: 13px;
+color: var(–gold);
+opacity: 0;
+transition: all 0.3s;
+pointer-events: none;
+white-space: nowrap;
+z-index: 1000;
+}
+.toast.show {
+opacity: 1;
+transform: translateX(-50%) translateY(0);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(–border); border-radius: 2px; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+</style>
+
+</head>
+<body>
+
+<!-- SETUP SCREEN -->
+
+<div id="screen-setup" class="screen active">
+  <div class="setup-orb"></div>
+  <h1 class="setup-title">Becoming<br><em>Her</em></h1>
+  <p class="setup-sub">Your Daily Visualization Practice</p>
+
+  <div class="setup-card">
+    <div class="setup-card-label">🔑 OpenAI API Key</div>
+    <p>Your key is stored privately on your device only. It powers both your personalized stories and the voice that reads them to you.</p>
+    <input type="text" class="key-input" id="api-key-input" placeholder="Paste your sk-proj-... key here" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="margin-bottom:16px;">
+    <div id="setup-error" style="color:#c97a7a;font-size:13px;margin-bottom:12px;display:none;">Please paste your full API key above</div>
+    <div style="width:100%;background:var(--gold);border-radius:14px;padding:17px;text-align:center;cursor:pointer;font-family:'Jost',sans-serif;font-size:14px;font-weight:600;color:#0a0a0a;letter-spacing:0.1em;text-transform:uppercase;user-select:none;-webkit-user-select:none;" id="setup-continue-btn" ontouchend="handleSetupTouch(event)" onclick="handleSetupTouch(event)">BEGIN MY JOURNEY</div>
+  </div>
+</div>
+
+<!-- ONBOARDING SCREEN -->
+
+<div id="screen-onboard" class="screen">
+  <div class="onboard-progress">
+    <div class="onboard-progress-bar" id="progress-bar"></div>
+  </div>
+  <div class="onboard-inner" id="onboard-inner">
+    <!-- Questions injected here -->
+  </div>
+  <div class="onboard-nav" style="left:0;right:0;bottom:0;position:fixed;padding:20px 28px 36px;background:linear-gradient(0deg,#0a0a0a 60%,transparent);display:flex;gap:12px;max-width:480px;margin:0 auto;">
+    <button class="btn-back" id="btn-back" onclick="prevQuestion()">←</button>
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">Continue</button>
+  </div>
+</div>
+
+<!-- HOME SCREEN -->
+
+<div id="screen-home" class="screen">
+  <div style="flex:1; overflow-y:auto; padding-bottom:80px;">
+
+```
+<!-- Header -->
+<div class="home-header">
+  <div class="home-greeting">Good morning</div>
+  <div class="home-name" id="home-name">Welcome, <em>Beautiful</em></div>
+  <div class="home-date" id="home-date"></div>
+</div>
+
+<!-- Tabs -->
+<div style="display:flex; gap:0; padding: 24px 20px 0; border-bottom:1px solid var(--border); margin-bottom:0;">
+  <button onclick="switchTab('today')" id="tab-today" style="flex:1;background:none;border:none;border-bottom:2px solid var(--gold);padding:0 0 14px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);cursor:pointer;">Today</button>
+  <button onclick="switchTab('favorites')" id="tab-favorites" style="flex:1;background:none;border:none;border-bottom:2px solid transparent;padding:0 0 14px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;">Saved</button>
+</div>
+
+<!-- Today Tab -->
+<div id="tab-today-content" class="tab-content active" style="padding-top:24px;">
+  <div class="today-card" id="today-card">
+    <div class="today-tag">✦ Today's Visualization</div>
+    <div class="today-title" id="today-title">"Step into the version of yourself that already has everything you've been called toward"</div>
+    <div class="length-toggle">
+      <button class="length-btn active" id="len-short" onclick="setLength('short',event)">5 min</button>
+      <button class="length-btn" id="len-long" onclick="setLength('long',event)">10 min</button>
+    </div>
+    <button class="play-btn" id="home-play-btn" onclick="startVisualization()">
+      <div class="play-icon">▶</div>
+      Generate My Visualization
+    </button>
+  </div>
+
+  <div style="padding:0 20px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:12px;">
+      <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">Your Practice</div>
+      <div style="display:flex;gap:20px;">
+        <div style="text-align:center;flex:1;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--cream);" id="streak-count">0</div>
+          <div style="font-size:11px;color:var(--muted);">Day Streak</div>
+        </div>
+        <div style="text-align:center;flex:1;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--cream);" id="total-count">0</div>
+          <div style="font-size:11px;color:var(--muted);">Total Sessions</div>
+        </div>
+        <div style="text-align:center;flex:1;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--cream);" id="saved-count">0</div>
+          <div style="font-size:11px;color:var(--muted);">Saved</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#12100a,#1a1508);border:1px solid rgba(201,169,110,0.15);border-radius:16px;padding:20px;">
+      <div style="font-size:13px;color:var(--gold);font-style:italic;font-family:'Cormorant Garamond',serif;line-height:1.6;">"She is not waiting for her life to begin. She is already living it — one breath, one belief, one morning at a time."</div>
+    </div>
+  </div>
+</div>
+
+<!-- Favorites Tab -->
+<div id="tab-favorites-content" class="tab-content" style="padding-top:24px;">
+  <div class="favorites-list" id="favorites-list">
+    <div class="empty-favs">
+      <div class="icon">♡</div>
+      <div>Your saved visualizations<br>will appear here.</div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="showHomeTab()">
+      <span class="nav-icon">✦</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-btn" id="nav-settings" onclick="showSettings()">
+      <span class="nav-icon">⚙</span>
+      <span class="nav-label">Settings</span>
+    </button>
+  </div>
+</div>
+
+<!-- PLAYER SCREEN -->
+
+<div id="screen-player" class="screen">
+  <button class="player-back" onclick="goHome()">← Back</button>
+
+  <div class="player-orb-wrap">
+    <div class="player-orb" id="player-orb"></div>
+  </div>
+
+  <div class="player-tag" id="player-tag">✦ Today's Visualization</div>
+  <div class="player-title" id="player-title">Your story is being written...</div>
+  <div class="player-length" id="player-length">5 min · Nova Voice</div>
+
+  <div id="loading-wrap" class="loading-wrap">
+    <div class="loading-dots">
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+    </div>
+    <div class="loading-text" id="loading-text">Writing your personalized story...<br>This takes about 15 seconds</div>
+  </div>
+
+  <div class="progress-wrap" id="progress-wrap" style="display:none;">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-times">
+      <span id="time-current">0:00</span>
+      <span id="time-total">0:00</span>
+    </div>
+  </div>
+
+  <button class="read-toggle" id="read-toggle" onclick="toggleStoryText()" style="display:none;">
+    📖 Read Instead
+  </button>
+
+  <div class="story-scroll" id="story-scroll">
+    <div class="story-text" id="story-text-display"></div>
+  </div>
+
+  <div class="player-controls" id="player-controls" style="display:none;">
+    <button class="ctrl-btn" onclick="restartAudio()" title="Restart">↺</button>
+    <button class="ctrl-play" id="ctrl-play-btn" onclick="togglePlay()">▶</button>
+    <button class="ctrl-btn" onclick="skipForward()" title="Skip 15s">⇥</button>
+  </div>
+
+  <div class="player-actions" id="player-actions" style="display:none;">
+    <button class="btn-save" id="save-btn" onclick="saveVisualization()">♡ Save</button>
+    <button class="btn-new" onclick="generateNew()">↻ New Story</button>
+  </div>
+</div>
+
+<!-- SETTINGS SCREEN -->
+
+<div id="screen-settings" class="screen">
+  <button style="background:none;border:none;color:var(--muted);font-family:'Jost',sans-serif;font-size:13px;cursor:pointer;margin-bottom:24px;display:flex;align-items:center;gap:8px;" onclick="showHomeTab()">← Back</button>
+
+  <h2 class="settings-title">Settings</h2>
+
+  <div class="settings-section">
+    <div class="settings-section-title">Voice</div>
+    <div class="voice-options" id="voice-options">
+      <div class="voice-option selected" onclick="setVoice('nova',this)">
+        <div class="voice-option-name">Nova</div>
+        <div class="voice-option-desc">Warm, feminine, deeply present — recommended</div>
+      </div>
+      <div class="voice-option" onclick="setVoice('shimmer',this)">
+        <div class="voice-option-name">Shimmer</div>
+        <div class="voice-option-desc">Soft, breathy, ethereal and calm</div>
+      </div>
+      <div class="voice-option" onclick="setVoice('alloy',this)">
+        <div class="voice-option-name">Alloy</div>
+        <div class="voice-option-desc">Balanced, clear, confident and grounded</div>
+      </div>
+      <div class="voice-option" onclick="setVoice('echo',this)">
+        <div class="voice-option-name">Echo</div>
+        <div class="voice-option-desc">Rich, resonant, slightly deeper tone</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-section-title">API Key</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">Update your OpenAI API key</div>
+      <input type="password" class="key-input" id="settings-key-input" placeholder="sk-proj-..." style="margin-bottom:12px;">
+      <button class="btn-gold" onclick="updateApiKey()">Update Key</button>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-section-title">Profile</div>
+    <div class="settings-row" onclick="restartOnboarding()">
+      <span class="settings-row-label">Redo My Intake Questions</span>
+      <span class="settings-row-value">→</span>
+    </div>
+    <div class="settings-row" onclick="clearData()">
+      <span class="settings-row-label" style="color:#c97a7a;">Clear All Data</span>
+      <span class="settings-row-value">→</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let currentQuestion = 0;
+let userProfile = {};
+let selectedLength = 'short';
+let currentStory = '';
+let currentAudio = null;
+let isPlaying = false;
+let audioContext = null;
+let audioBuffer = null;
+let audioSource = null;
+let startTime = 0;
+let pauseOffset = 0;
+let progressInterval = null;
+let currentVoice = 'nova';
+let favorites = [];
+let totalSessions = 0;
+let currentIsFavorite = false;
+let currentStoryTitle = '';
+
+// ═══════════════════════════════════════════════
+// QUESTIONS
+// ═══════════════════════════════════════════════
+const questions = [
+  {
+    section: "Welcome",
+    title: "What is your name?",
+    sub: "This is your sacred space. Everything here is just for you.",
+    fields: [{ key: 'name', type: 'input', placeholder: 'Your first name' }]
+  },
+  {
+    section: "Who You Are",
+    title: "What do you do, and what are you building?",
+    sub: "Tell me about your work and the vision you're stepping into.",
+    fields: [{ key: 'work', type: 'textarea', placeholder: 'e.g. I\'m a nail educator coaching nail techs to raise their prices and build thriving businesses...' }]
+  },
+  {
+    section: "Who You Are",
+    title: "Where are you right now?",
+    sub: "No filter. Just honest. One sentence about where you are in your life today.",
+    fields: [{ key: 'currentReality', type: 'textarea', placeholder: 'Right now I am...' }]
+  },
+  {
+    section: "Who You Are",
+    title: "What still feels out of reach?",
+    sub: "When you think about the life you want, what's the one thing that hasn't fully arrived yet?",
+    fields: [{ key: 'outOfReach', type: 'textarea', placeholder: 'The thing I\'m still calling in is...' }]
+  },
+  {
+    section: "Your Faith",
+    title: "Tell me about your relationship with God.",
+    sub: "How does your faith show up in your daily life and your journey toward this vision?",
+    fields: [{ key: 'faith', type: 'textarea', placeholder: 'God is central to my life because...' }]
+  },
+  {
+    section: "Your Money Story",
+    title: "Growing up, what was the energy around money in your home?",
+    sub: "Was it something people stressed about, fought over, never talked about, or celebrated?",
+    fields: [{ key: 'moneyChildhood', type: 'textarea', placeholder: 'Money in my home growing up was...' }]
+  },
+  {
+    section: "Your Money Story",
+    title: "What monthly income feels exciting but also a little scary to imagine consistently having?",
+    sub: "That number just beyond what feels \"safe\" — what is it?",
+    fields: [{ key: 'incomeGoal', type: 'input', placeholder: 'e.g. $20,000/month' }]
+  },
+  {
+    section: "Your Money Story",
+    title: "When things are going really well financially...",
+    sub: "Do you ever find yourself waiting for something to go wrong, pulling back, or spending it quickly?",
+    fields: [{ key: 'moneyBlock', type: 'yes-no', options: ['Yes, often', 'Sometimes', 'Rarely', 'Not at all'] }]
+  },
+  {
+    section: "Your Money Story",
+    title: "What's a belief about money you grew up with that you're now questioning?",
+    sub: "Something you were taught or absorbed that you're realizing may not be true.",
+    fields: [{ key: 'moneyBelief', type: 'textarea', placeholder: 'I used to believe...' }]
+  },
+  {
+    section: "Your Money Story",
+    title: "What have you been struggling with that is starting to shift?",
+    sub: "What's changing in you — because of your mindset work, your faith, your manifestation practice?",
+    fields: [{ key: 'shifting', type: 'textarea', placeholder: 'What\'s shifting in me is...' }]
+  },
+  {
+    section: "Your Future Life",
+    title: "Describe your dream day from the moment you wake up.",
+    sub: "Where are you, what do you see, smell, feel? What happens in your morning?",
+    fields: [{ key: 'dreamDay', type: 'textarea', placeholder: 'I wake up and...' }]
+  },
+  {
+    section: "Your Future Life",
+    title: "What type of home are you living in?",
+    sub: "Select all that call to you.",
+    fields: [{ key: 'homeType', type: 'multiselect', options: ['Single Family Home', 'Beach House', 'Bungalow', 'Oceanfront Estate', 'Penthouse', 'Ranch on the Beach', 'Mountain Retreat', 'Private Villa', 'Multiple Residences'] }]
+  },
+  {
+    section: "Your Future Life",
+    title: "Where are your homes?",
+    sub: "If you want more than one residence, where are they?",
+    fields: [{ key: 'homeLocation', type: 'textarea', placeholder: 'e.g. A beach house in Malibu and a penthouse in Miami...' }]
+  },
+  {
+    section: "Your Future Life",
+    title: "What does your workspace look like?",
+    sub: "Where do you work, create, and lead from in your dream life?",
+    fields: [{ key: 'workspace', type: 'textarea', placeholder: 'My workspace feels...' }]
+  },
+  {
+    section: "Your Future Life",
+    title: "What are you wearing on a regular Tuesday?",
+    sub: "Describe how you dress, carry yourself, and present in your future life.",
+    fields: [{ key: 'style', type: 'textarea', placeholder: 'On a normal day I\'m wearing...' }]
+  },
+  {
+    section: "Your Future Life",
+    title: "How do you travel?",
+    sub: "How often, where, and how do you fly?",
+    fields: [{ key: 'travel', type: 'textarea', placeholder: 'I travel to...' }]
+  },
+  {
+    section: "Your People",
+    title: "Who are the most important people in your life?",
+    sub: "Tell me about the people you love — who they are and what they mean to you.",
+    fields: [{ key: 'people', type: 'textarea', placeholder: 'The people most important to me are...' }]
+  },
+  {
+    section: "Your People",
+    title: "How do people describe you in your future life?",
+    sub: "What do clients, family, and people in your industry say about you?",
+    fields: [{ key: 'reputation', type: 'textarea', placeholder: 'People say about me...' }]
+  },
+  {
+    section: "Your Identity",
+    title: "Describe the old version of you that you're leaving behind.",
+    sub: "Who was she? What did she believe? What are you releasing?",
+    fields: [{ key: 'oldSelf', type: 'textarea', placeholder: 'The old version of me used to...' }]
+  },
+  {
+    section: "Your Identity",
+    title: "How do you want to feel when you wake up every morning?",
+    sub: "Not what you want to have — how do you want to FEEL?",
+    fields: [{ key: 'morningFeeling', type: 'textarea', placeholder: 'Every morning I wake up feeling...' }]
+  },
+  {
+    section: "Your Identity",
+    title: "What word describes who you are becoming?",
+    sub: "One word. Trust your gut.",
+    fields: [{ key: 'identityWord', type: 'input', placeholder: 'e.g. Sovereign, Unstoppable, Radiant...' }]
+  },
+  {
+    section: "Your Preferences",
+    title: "What voice style feels right for your visualizations?",
+    sub: "Choose the tone that will drop you deepest into the experience.",
+    fields: [{ key: 'voiceStyle', type: 'multiselect', options: ['Warm & Nurturing', 'Confident & Direct', 'Soft & Dreamy', 'Bold & Activating'] }]
+  }
+];
+
+// ═══════════════════════════════════════════════
+// SETUP
+// ═══════════════════════════════════════════════
+function handleSetupTouch(e) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  const key = document.getElementById('api-key-input').value.trim();
+  const errEl = document.getElementById('setup-error');
+  if (!key || key.length < 10) {
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+  localStorage.setItem('openai_key', key);
+  const saved = localStorage.getItem('userProfile');
+  if (saved) {
+    userProfile = JSON.parse(saved);
+    loadAppData();
+    showScreen('home');
+    initHome();
+  } else {
+    showScreen('onboard');
+    renderQuestion();
+  }
+}
+
+function setupContinue() { handleSetupTouch(null); }
+
+// ═══════════════════════════════════════════════
+// ONBOARDING
+// ═══════════════════════════════════════════════
+function renderQuestion() {
+  const q = questions[currentQuestion];
+  const total = questions.length;
+  const progress = ((currentQuestion + 1) / total) * 100;
+  document.getElementById('progress-bar').style.width = progress + '%';
+
+  document.getElementById('btn-back').style.display = currentQuestion === 0 ? 'none' : 'block';
+  document.getElementById('btn-next').textContent = currentQuestion === total - 1 ? 'Begin ✦' : 'Continue';
+
+  let fieldsHtml = '';
+  q.fields.forEach(f => {
+    if (f.type === 'input') {
+      fieldsHtml += `<div class="field-group">
+        <input class="field-input" id="field-${f.key}" type="text" placeholder="${f.placeholder}" value="${userProfile[f.key] || ''}">
+      </div>`;
+    } else if (f.type === 'textarea') {
+      fieldsHtml += `<div class="field-group">
+        <textarea class="field-textarea" id="field-${f.key}" placeholder="${f.placeholder}">${userProfile[f.key] || ''}</textarea>
+
+```
+  </div>`;
+} else if (f.type === 'yes-no') {
+  const opts = f.options.map(o => `<div class="multi-option ${userProfile[f.key] === o ? 'selected' : ''}" onclick="selectYesNo('${f.key}', this, '${o}')">${o}</div>`).join('');
+  fieldsHtml += `<div class="field-group"><div class="multi-select">${opts}</div></div>`;
+} else if (f.type === 'multiselect') {
+  const opts = f.options.map(o => {
+    const saved = userProfile[f.key] || [];
+    const sel = Array.isArray(saved) ? saved.includes(o) : false;
+    return `<div class="multi-option ${sel ? 'selected' : ''}" onclick="toggleMulti('${f.key}', this, '${o}')">${o}</div>`;
+  }).join('');
+  fieldsHtml += `<div class="field-group"><div class="multi-select">${opts}</div></div>`;
+}
+```
+
+});
+
+document.getElementById(‘onboard-inner’).innerHTML = `<div class="section-tag">${q.section}</div> <h2 class="question-title">${q.title}</h2> <p class="question-sub">${q.sub}</p> ${fieldsHtml}`;
+}
+
+function selectYesNo(key, el, value) {
+document.querySelectorAll(`[onclick*="selectYesNo('${key}'"]`).forEach(e => e.classList.remove(‘selected’));
+el.classList.add(‘selected’);
+userProfile[key] = value;
+}
+
+function toggleMulti(key, el, value) {
+if (!userProfile[key]) userProfile[key] = [];
+if (!Array.isArray(userProfile[key])) userProfile[key] = [];
+const idx = userProfile[key].indexOf(value);
+if (idx > -1) {
+userProfile[key].splice(idx, 1);
+el.classList.remove(‘selected’);
+} else {
+userProfile[key].push(value);
+el.classList.add(‘selected’);
+}
+}
+
+function saveCurrentAnswer() {
+const q = questions[currentQuestion];
+q.fields.forEach(f => {
+if (f.type === ‘input’ || f.type === ‘textarea’) {
+const el = document.getElementById(`field-${f.key}`);
+if (el) userProfile[f.key] = el.value.trim();
+}
+});
+}
+
+function nextQuestion() {
+saveCurrentAnswer();
+if (currentQuestion < questions.length - 1) {
+currentQuestion++;
+renderQuestion();
+document.getElementById(‘onboard-inner’).scrollTop = 0;
+window.scrollTo(0, 0);
+} else {
+// Done
+localStorage.setItem(‘userProfile’, JSON.stringify(userProfile));
+loadAppData();
+showScreen(‘home’);
+initHome();
+}
+}
+
+function prevQuestion() {
+saveCurrentAnswer();
+if (currentQuestion > 0) {
+currentQuestion–;
+renderQuestion();
+}
+}
+
+// ═══════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════
+function initHome() {
+const name = userProfile.name || ‘Beautiful’;
+document.getElementById(‘home-name’).innerHTML = `Good to see you, <em>${name}</em>`;
+
+const days = [‘Sunday’,‘Monday’,‘Tuesday’,‘Wednesday’,‘Thursday’,‘Friday’,‘Saturday’];
+const months = [‘January’,‘February’,‘March’,‘April’,‘May’,‘June’,‘July’,‘August’,‘September’,‘October’,‘November’,‘December’];
+const now = new Date();
+document.getElementById(‘home-date’).textContent = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
+
+updateStats();
+renderFavorites();
+}
+
+function loadAppData() {
+const savedFavs = localStorage.getItem(‘favorites’);
+if (savedFavs) favorites = JSON.parse(savedFavs);
+
+const savedTotal = localStorage.getItem(‘totalSessions’);
+if (savedTotal) totalSessions = parseInt(savedTotal);
+
+const savedVoice = localStorage.getItem(‘voice’);
+if (savedVoice) currentVoice = savedVoice;
+}
+
+function updateStats() {
+document.getElementById(‘streak-count’).textContent = localStorage.getItem(‘streak’) || ‘0’;
+document.getElementById(‘total-count’).textContent = totalSessions;
+document.getElementById(‘saved-count’).textContent = favorites.length;
+}
+
+function setLength(len, e) {
+selectedLength = len;
+document.getElementById(‘len-short’).classList.toggle(‘active’, len === ‘short’);
+document.getElementById(‘len-long’).classList.toggle(‘active’, len === ‘long’);
+if (e) e.stopPropagation();
+}
+
+function switchTab(tab) {
+document.getElementById(‘tab-today-content’).classList.toggle(‘active’, tab === ‘today’);
+document.getElementById(‘tab-favorites-content’).classList.toggle(‘active’, tab === ‘favorites’);
+document.getElementById(‘tab-today’).style.borderBottomColor = tab === ‘today’ ? ‘var(–gold)’ : ‘transparent’;
+document.getElementById(‘tab-today’).style.color = tab === ‘today’ ? ‘var(–gold)’ : ‘var(–muted)’;
+document.getElementById(‘tab-favorites’).style.borderBottomColor = tab === ‘favorites’ ? ‘var(–gold)’ : ‘transparent’;
+document.getElementById(‘tab-favorites’).style.color = tab === ‘favorites’ ? ‘var(–gold)’ : ‘var(–muted)’;
+}
+
+function renderFavorites() {
+const container = document.getElementById(‘favorites-list’);
+if (favorites.length === 0) {
+container.innerHTML = `<div class="empty-favs"><div class="icon">♡</div><div>Your saved visualizations<br>will appear here.</div></div>`;
+return;
+}
+container.innerHTML = favorites.map((f, i) => `<div class="fav-card" onclick="playFavorite(${i})"> <div class="fav-date">${f.date}</div> <div class="fav-title">"${f.title}"</div> <div class="fav-length">${f.length} · ${f.voice || 'Nova'} voice</div> </div>`).join(’’);
+}
+
+// ═══════════════════════════════════════════════
+// VISUALIZATION GENERATION
+// ═══════════════════════════════════════════════
+function startVisualization() {
+currentIsFavorite = false;
+showScreen(‘player’);
+document.getElementById(‘loading-wrap’).style.display = ‘flex’;
+document.getElementById(‘progress-wrap’).style.display = ‘none’;
+document.getElementById(‘player-controls’).style.display = ‘none’;
+document.getElementById(‘player-actions’).style.display = ‘none’;
+document.getElementById(‘read-toggle’).style.display = ‘none’;
+document.getElementById(‘story-scroll’).classList.remove(‘visible’);
+document.getElementById(‘player-orb’).classList.remove(‘playing’);
+document.getElementById(‘save-btn’).classList.remove(‘saved’);
+document.getElementById(‘save-btn’).textContent = ‘♡ Save’;
+
+generateStory().then(story => {
+currentStory = story;
+currentStoryTitle = extractTitle(story);
+document.getElementById(‘player-title’).textContent = `"${currentStoryTitle}"`;
+document.getElementById(‘player-length’).textContent = `${selectedLength === 'short' ? '5' : '10'} min · ${capitalize(currentVoice)} voice`;
+document.getElementById(‘story-text-display’).textContent = story;
+
+```
+generateAudio(story);
+```
+
+}).catch(err => {
+document.getElementById(‘loading-text’).textContent = ‘Something went wrong. Please check your API key and try again.’;
+console.error(err);
+});
+}
+
+function extractTitle(story) {
+const first = story.split(’.’)[0];
+return first.length > 80 ? first.substring(0, 77) + ‘…’ : first;
+}
+
+function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+async function generateStory() {
+const key = localStorage.getItem(‘openai_key’);
+const wordCount = selectedLength === ‘short’ ? 700 : 1400;
+const p = userProfile;
+
+const faithLine = p.faith ? `Her faith is the foundation of everything. ${p.faith}` : ‘She walks closely with God, trusting His plan for her life.’;
+const prompt = `You are writing a deeply personal, immersive daily visualization for a woman named ${p.name || ‘her’}. This is NOT an affirmation list. This is a rich, cinematic, present-tense narrative that puts her fully inside her future life as if it is happening RIGHT NOW.
+
+ABOUT HER:
+
+- Her work: ${p.work || ‘building a coaching business’}
+- Current reality: ${p.currentReality || ‘working hard toward her vision’}
+- What she's calling in: ${p.outOfReach || ‘her next level’}
+- Faith: ${faithLine}
+- Income goal: ${p.incomeGoal || ‘financial abundance’}
+- Money story: Grew up where ${p.moneyChildhood || ‘money was a source of stress’}. Old belief: ${p.moneyBelief || ‘money is hard to come by’}. What's shifting: ${p.shifting || ‘her identity around money is expanding’}
+- Dream day: ${p.dreamDay || ‘waking up in her dream home with peace and purpose’}
+- Home: ${Array.isArray(p.homeType) ? p.homeType.join(’, ’) : p.homeType || ‘beautiful home’} in ${p.homeLocation || ‘her dream location’}
+- Workspace: ${p.workspace || ‘a beautiful, light-filled space’}
+- How she shows up: ${p.style || ‘dressed and feeling powerful’}
+- Travel: ${p.travel || ‘frequently and first class’}
+- Important people: ${p.people || ‘the people she loves most’}
+- What people say about her: ${p.reputation || ‘she changed everything’}
+- Who she's becoming: ${p.identityWord || ‘Unstoppable’}
+- How she wants to feel each morning: ${p.morningFeeling || ‘peaceful, purposeful, and powerful’}
+- What she's releasing: ${p.oldSelf || ‘the version of herself that played small’}
+
+WRITING INSTRUCTIONS:
+
+1. Open with a 60-second grounding breath — gently invite her to close her eyes, breathe, and feel safe in her body. Make her nervous system settle BEFORE the vision expands.
+1. Then drop her fully into her future life using HER specific details — her home, her people, her morning, her income arriving. Make it UNMISTAKABLY hers.
+1. Write in second person present tense (“You are…” / “You wake up…”) — she is LIVING this, not imagining it.
+1. Weave God naturally throughout — not preachy, just present. Her faith is the quiet backbone. Include a moment of gratitude to God, a sense of being divinely guided, a whisper that this was always the plan He had for her.
+1. Include a moment where she releases the old identity and steps fully into the new one — her specific old belief dissolving, her new identity landing in her body.
+1. End with 3 powerful “I AM” statements drawn from her specific answers.
+1. Write exactly ${wordCount} words. Flowing, literary, immersive. No lists. No headers. Pure narrative.
+1. This should feel like the most personal thing she has ever heard. Like it was written only for her.`;
+
+const response = await fetch(‘https://api.openai.com/v1/chat/completions’, {
+method: ‘POST’,
+headers: {
+‘Content-Type’: ‘application/json’,
+‘Authorization’: `Bearer ${key}`
+},
+body: JSON.stringify({
+model: ‘gpt-4o’,
+messages: [{ role: ‘user’, content: prompt }],
+max_tokens: selectedLength === ‘short’ ? 1000 : 2000,
+temperature: 0.85
+})
+});
+
+if (!response.ok) throw new Error(’API error: ’ + response.status);
+const data = await response.json();
+return data.choices[0].message.content;
+}
+
+async function generateAudio(text) {
+const key = localStorage.getItem(‘openai_key’);
+document.getElementById(‘loading-text’).textContent = ‘Giving your story a voice…\nAlmost ready…’;
+
+try {
+const response = await fetch(‘https://api.openai.com/v1/audio/speech’, {
+method: ‘POST’,
+headers: {
+‘Content-Type’: ‘application/json’,
+‘Authorization’: `Bearer ${key}`
+},
+body: JSON.stringify({
+model: ‘tts-1’,
+input: text,
+voice: currentVoice,
+speed: 0.9
+})
+});
+
+```
+if (!response.ok) throw new Error('TTS error');
+
+const arrayBuffer = await response.arrayBuffer();
+audioContext = new (window.AudioContext || window.webkitAudioContext)();
+audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+
+document.getElementById('loading-wrap').style.display = 'none';
+document.getElementById('progress-wrap').style.display = 'block';
+document.getElementById('player-controls').style.display = 'flex';
+document.getElementById('player-actions').style.display = 'flex';
+document.getElementById('read-toggle').style.display = 'flex';
+
+const duration = audioBuffer.duration;
+document.getElementById('time-total').textContent = formatTime(duration);
+
+// Auto play
+playAudio();
+
+// Update streak and total
+totalSessions++;
+localStorage.setItem('totalSessions', totalSessions);
+updateStreak();
+updateStats();
+```
+
+} catch (err) {
+document.getElementById(‘loading-text’).textContent = ‘Voice generation failed. Your story is ready to read below.’;
+document.getElementById(‘read-toggle’).style.display = ‘flex’;
+document.getElementById(‘player-actions’).style.display = ‘flex’;
+document.getElementById(‘story-scroll’).classList.add(‘visible’);
+console.error(err);
+}
+}
+
+function playAudio() {
+if (!audioBuffer || !audioContext) return;
+
+if (audioSource) {
+audioSource.stop();
+audioSource = null;
+}
+
+audioSource = audioContext.createBufferSource();
+audioSource.buffer = audioBuffer;
+audioSource.connect(audioContext.destination);
+audioSource.start(0, pauseOffset);
+startTime = audioContext.currentTime - pauseOffset;
+isPlaying = true;
+
+document.getElementById(‘ctrl-play-btn’).textContent = ‘⏸’;
+document.getElementById(‘player-orb’).classList.add(‘playing’);
+
+audioSource.onended = () => {
+if (isPlaying) {
+isPlaying = false;
+pauseOffset = 0;
+document.getElementById(‘ctrl-play-btn’).textContent = ‘▶’;
+document.getElementById(‘player-orb’).classList.remove(‘playing’);
+document.getElementById(‘progress-fill’).style.width = ‘100%’;
+}
+};
+
+progressInterval = setInterval(updateProgress, 500);
+}
+
+function togglePlay() {
+if (!audioBuffer) return;
+if (isPlaying) {
+pauseOffset = audioContext.currentTime - startTime;
+audioSource.stop();
+audioSource = null;
+isPlaying = false;
+clearInterval(progressInterval);
+document.getElementById(‘ctrl-play-btn’).textContent = ‘▶’;
+document.getElementById(‘player-orb’).classList.remove(‘playing’);
+} else {
+if (audioContext.state === ‘suspended’) audioContext.resume();
+playAudio();
+}
+}
+
+function restartAudio() {
+if (!audioBuffer) return;
+pauseOffset = 0;
+clearInterval(progressInterval);
+if (audioSource) { audioSource.stop(); audioSource = null; }
+isPlaying = false;
+playAudio();
+}
+
+function skipForward() {
+if (!audioBuffer) return;
+pauseOffset = Math.min((audioContext.currentTime - startTime) + 15, audioBuffer.duration - 1);
+if (isPlaying) {
+audioSource.stop();
+audioSource = null;
+isPlaying = false;
+playAudio();
+}
+}
+
+function updateProgress() {
+if (!audioBuffer || !isPlaying) return;
+const elapsed = audioContext.currentTime - startTime;
+const duration = audioBuffer.duration;
+const pct = Math.min((elapsed / duration) * 100, 100);
+document.getElementById(‘progress-fill’).style.width = pct + ‘%’;
+document.getElementById(‘time-current’).textContent = formatTime(elapsed);
+}
+
+function formatTime(s) {
+const m = Math.floor(s / 60);
+const sec = Math.floor(s % 60);
+return `${m}:${sec.toString().padStart(2,'0')}`;
+}
+
+function toggleStoryText() {
+const el = document.getElementById(‘story-scroll’);
+el.classList.toggle(‘visible’);
+document.getElementById(‘read-toggle’).textContent = el.classList.contains(‘visible’) ? ‘🎧 Listen Instead’ : ‘📖 Read Instead’;
+}
+
+function saveVisualization() {
+if (currentIsFavorite) return;
+const now = new Date();
+const months = [‘Jan’,‘Feb’,‘Mar’,‘Apr’,‘May’,‘Jun’,‘Jul’,‘Aug’,‘Sep’,‘Oct’,‘Nov’,‘Dec’];
+const dateStr = `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+
+favorites.unshift({
+title: currentStoryTitle,
+story: currentStory,
+date: dateStr,
+length: selectedLength === ‘short’ ? ‘5 min’ : ‘10 min’,
+voice: capitalize(currentVoice)
+});
+
+localStorage.setItem(‘favorites’, JSON.stringify(favorites));
+currentIsFavorite = true;
+
+const btn = document.getElementById(‘save-btn’);
+btn.classList.add(‘saved’);
+btn.textContent = ‘♥ Saved’;
+showToast(‘Saved to your library ✦’);
+updateStats();
+renderFavorites();
+}
+
+function playFavorite(index) {
+const fav = favorites[index];
+currentStory = fav.story;
+currentStoryTitle = fav.title;
+currentIsFavorite = true;
+selectedLength = fav.length === ‘5 min’ ? ‘short’ : ‘long’;
+
+showScreen(‘player’);
+document.getElementById(‘player-title’).textContent = `"${fav.title}"`;
+document.getElementById(‘player-length’).textContent = `${fav.length} · ${fav.voice || 'Nova'} voice`;
+document.getElementById(‘player-tag’).textContent = `✦ ${fav.date}`;
+document.getElementById(‘story-text-display’).textContent = fav.story;
+document.getElementById(‘loading-wrap’).style.display = ‘flex’;
+document.getElementById(‘loading-text’).textContent = ‘Preparing your visualization…’;
+document.getElementById(‘progress-wrap’).style.display = ‘none’;
+document.getElementById(‘player-controls’).style.display = ‘none’;
+document.getElementById(‘player-actions’).style.display = ‘none’;
+document.getElementById(‘read-toggle’).style.display = ‘none’;
+
+const savedBtn = document.getElementById(‘save-btn’);
+savedBtn.classList.add(‘saved’);
+savedBtn.textContent = ‘♥ Saved’;
+
+generateAudio(fav.story);
+}
+
+function generateNew() {
+if (isPlaying) {
+audioSource.stop();
+audioSource = null;
+isPlaying = false;
+clearInterval(progressInterval);
+}
+pauseOffset = 0;
+audioBuffer = null;
+startVisualization();
+}
+
+function goHome() {
+if (isPlaying && audioSource) {
+audioSource.stop();
+audioSource = null;
+isPlaying = false;
+clearInterval(progressInterval);
+}
+showScreen(‘home’);
+}
+
+// ═══════════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════════
+function showSettings() {
+document.getElementById(‘nav-home’).classList.remove(‘active’);
+document.getElementById(‘nav-settings’).classList.add(‘active’);
+showScreen(‘settings’);
+
+// Show current voice selection
+document.querySelectorAll(’.voice-option’).forEach(el => {
+el.classList.remove(‘selected’);
+});
+document.querySelectorAll(’.voice-option’).forEach(el => {
+if (el.querySelector(’.voice-option-name’).textContent.toLowerCase() === currentVoice) {
+el.classList.add(‘selected’);
+}
+});
+}
+
+function showHomeTab() {
+document.getElementById(‘nav-settings’).classList.remove(‘active’);
+document.getElementById(‘nav-home’).classList.add(‘active’);
+showScreen(‘home’);
+}
+
+function setVoice(voice, el) {
+currentVoice = voice;
+localStorage.setItem(‘voice’, voice);
+document.querySelectorAll(’.voice-option’).forEach(e => e.classList.remove(‘selected’));
+el.classList.add(‘selected’);
+showToast(`Voice set to ${capitalize(voice)}`);
+}
+
+function updateApiKey() {
+const key = document.getElementById(‘settings-key-input’).value.trim();
+if (!key || !key.startsWith(‘sk-’)) {
+showToast(‘Please enter a valid API key’);
+return;
+}
+localStorage.setItem(‘openai_key’, key);
+document.getElementById(‘settings-key-input’).value = ‘’;
+showToast(‘API key updated ✦’);
+}
+
+function restartOnboarding() {
+if (confirm(‘This will take you back through the intake questions. Your saved visualizations will stay.’)) {
+currentQuestion = 0;
+userProfile = JSON.parse(localStorage.getItem(‘userProfile’) || ‘{}’);
+showScreen(‘onboard’);
+renderQuestion();
+}
+}
+
+function clearData() {
+if (confirm(‘Are you sure? This will delete everything including your profile and saved visualizations.’)) {
+localStorage.clear();
+location.reload();
+}
+}
+
+// ═══════════════════════════════════════════════
+// STREAK
+// ═══════════════════════════════════════════════
+function updateStreak() {
+const today = new Date().toDateString();
+const lastDate = localStorage.getItem(‘lastSessionDate’);
+let streak = parseInt(localStorage.getItem(‘streak’) || ‘0’);
+
+if (lastDate === today) return;
+
+const yesterday = new Date();
+yesterday.setDate(yesterday.getDate() - 1);
+
+if (lastDate === yesterday.toDateString()) {
+streak++;
+} else {
+streak = 1;
+}
+
+localStorage.setItem(‘streak’, streak);
+localStorage.setItem(‘lastSessionDate’, today);
+}
+
+// ═══════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════
+function showScreen(name) {
+document.querySelectorAll(’.screen’).forEach(s => s.classList.remove(‘active’));
+document.getElementById(`screen-${name}`).classList.add(‘active’);
+}
+
+function showToast(msg) {
+const t = document.getElementById(‘toast’);
+t.textContent = msg;
+t.classList.add(‘show’);
+setTimeout(() => t.classList.remove(‘show’), 2500);
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+window.addEventListener(‘load’, () => {
+// Fix touch events for mobile
+const setupBtn = document.getElementById(‘setup-continue-btn’);
+setupBtn.addEventListener(‘touchend’, function(e) {
+e.preventDefault();
+setupContinue();
+});
+setupBtn.addEventListener(‘click’, function(e) {
+e.preventDefault();
+setupContinue();
+});
+const key = localStorage.getItem(‘openai_key’);
+const profile = localStorage.getItem(‘userProfile’);
+
+if (key && profile) {
+userProfile = JSON.parse(profile);
+loadAppData();
+showScreen(‘home’);
+initHome();
+} else if (key) {
+showScreen(‘onboard’);
+renderQuestion();
+} else {
+showScreen(‘setup’);
+}
+});
+</script>
+
+  
+
+</body>
+</html>p
